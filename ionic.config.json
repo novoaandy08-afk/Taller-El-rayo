@@ -1,0 +1,7 @@
+{
+  "name": "taller-el-rayo",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
