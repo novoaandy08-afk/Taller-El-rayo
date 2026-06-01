@@ -1,0 +1,35 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Vehículos</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <ion-searchbar
+    [(ngModel)]="busqueda"
+    (ionInput)="buscar($event)"
+    placeholder="Buscar por placa..."
+    animated="true">
+  </ion-searchbar>
+
+  <ion-list *ngIf="resultados.length > 0">
+    <ion-item *ngFor="let v of resultados" button (click)="verHojaVida(v)">
+      <ion-icon name="car-outline" slot="start" color="primary"></ion-icon>
+      <ion-label>
+        <h2>{{ v.placa }}</h2>
+        <p>{{ v.modelo }} — {{ v.anio }}</p>
+        <p>{{ v.clienteNombre }}</p>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+
+  <div *ngIf="resultados.length === 0 && !buscando" class="empty-state">
+    <ion-icon name="car-outline"></ion-icon>
+    <p>No hay vehículos registrados</p>
+  </div>
+
+</ion-content>

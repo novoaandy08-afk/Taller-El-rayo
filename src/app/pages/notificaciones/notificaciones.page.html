@@ -1,0 +1,60 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Notificaciones</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <ion-card class="info-card">
+    <ion-card-content>
+      <ion-icon name="notifications-outline" color="primary"></ion-icon>
+      <p>Programa recordatorios de mantenimiento para tus clientes.</p>
+    </ion-card-content>
+  </ion-card>
+
+  <div class="form-card">
+    <p class="seccion-label">Nuevo recordatorio</p>
+
+    <ion-item class="form-item">
+      <ion-label position="floating">Título</ion-label>
+      <ion-input [(ngModel)]="titulo" placeholder="Ej: Cambio de aceite"></ion-input>
+    </ion-item>
+
+    <ion-item class="form-item">
+      <ion-label position="floating">Mensaje</ion-label>
+      <ion-input [(ngModel)]="mensaje" placeholder="Ej: Recordatorio para Juan Pérez"></ion-input>
+    </ion-item>
+
+    <ion-item class="form-item">
+      <ion-label position="floating">Fecha</ion-label>
+      <ion-input [(ngModel)]="fecha" type="date"></ion-input>
+    </ion-item>
+
+    <ion-item class="form-item">
+      <ion-label position="floating">Hora</ion-label>
+      <ion-input [(ngModel)]="hora" type="time"></ion-input>
+    </ion-item>
+
+    <ion-button expand="block" class="guardar-btn" (click)="programar()">
+      <ion-icon name="alarm-outline" slot="start"></ion-icon>
+      Programar Recordatorio
+    </ion-button>
+
+    <ion-button expand="block" fill="outline" color="secondary" (click)="probar()">
+      <ion-icon name="checkmark-circle-outline" slot="start"></ion-icon>
+      Probar Notificación
+    </ion-button>
+  </div>
+
+  <ion-toast
+    [isOpen]="mostrarToast"
+    [message]="mensajeToast"
+    duration="3000"
+    (didDismiss)="mostrarToast = false">
+  </ion-toast>
+
+</ion-content>

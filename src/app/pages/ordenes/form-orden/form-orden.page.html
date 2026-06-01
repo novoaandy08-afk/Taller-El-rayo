@@ -1,0 +1,108 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button [defaultHref]="'/hoja-vida/' + vehiculoId"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Nueva Orden</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <div class="total-banner">
+    <span>Total estimado</span>
+    <strong>₡{{ calcularTotal() | number }}</strong>
+  </div>
+
+  <div *ngFor="let servicio of servicios; let i = index" class="servicio-card">
+
+    <div class="servicio-header">
+      <span>Servicio {{ i + 1 }}</span>
+      <ion-button fill="clear" color="danger" size="small" (click)="eliminarServicio(i)" *ngIf="servicios.length > 1">
+        <ion-icon name="trash-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </div>
+
+    <ion-item class="form-item">
+      <ion-label position="floating">Descripción del trabajo *</ion-label>
+      <ion-textarea [(ngModel)]="servicio.descripcion" rows="2" placeholder="Ej: Cambio de aceite"></ion-textarea>
+    </ion-item>
+
+    <ion-item class="form-item">
+      <ion-label position="floating">Costo del servicio (₡)</ion-label>
+      <ion-input [(ngModel)]="servicio.costo" type="number" placeholder="0"></ion-input>
+    </ion-item>
+
+    <!-- Fotos -->
+    <div class="fotos-seccion">
+      <div class="fotos-titulo">
+        <span>Fotos</span>
+        <ion-button fill="outline" size="small" color="primary" (click)="tomarFoto(i)">
+          <ion-icon name="camera-outline" slot="start"></ion-icon>
+          Agregar foto
+        </ion-button>
+      </div>
+      <div class="fotos-grid" *ngIf="servicio.fotos.length > 0">
+        <div *ngFor="let foto of servicio.fotos; let j = index" class="foto-container">
+          <img [src]="foto" class="foto-preview"/>
+          <button class="foto-eliminar" (click)="eliminarFoto(i, j)">✕</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Repuestos -->
+    <div class="repuestos-seccion">
+      <div class="repuestos-titulo">
+        <span>Repuestos</span>
+        <ion-button fill="outline" size="small" color="primary" (click)="agregarRepuesto(i)">
+          <ion-icon name="add-outline" slot="start"></ion-icon>
+          Agregar
+        </ion-button>
+      </div>
+
+      <div *ngFor="let repuesto of servicio.repuestos; let j = index" class="repuesto-card">
+        <div class="repuesto-header">
+          <span>Repuesto {{ j + 1 }}</span>
+          <ion-button fill="clear" color="danger" size="small" (click)="eliminarRepuesto(i, j)">
+            <ion-icon name="trash-outline" slot="icon-only"></ion-icon>
+          </ion-button>
+        </div>
+        <ion-item class="form-item">
+          <ion-label position="floating">Nombre</ion-label>
+          <ion-input [(ngModel)]="repuesto.nombre" placeholder="Ej: Filtro de aceite"></ion-input>
+        </ion-item>
+        <ion-item class="form-item">
+          <ion-label position="floating">Costo (₡)</ion-label>
+          <ion-input [(ngModel)]="repuesto.costo" type="number" placeholder="0"></ion-input>
+        </ion-item>
+        <ion-item class="form-item">
+          <ion-label position="floating">Precio de venta (₡)</ion-label>
+          <ion-input [(ngModel)]="repuesto.precioVenta" type="number" placeholder="0"></ion-input>
+        </ion-item>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="agregar-servicio">
+    <ion-button expand="block" fill="outline" color="primary" (click)="agregarServicio()">
+      <ion-icon name="add-outline" slot="start"></ion-icon>
+      Agregar otro servicio
+    </ion-button>
+  </div>
+
+  <div class="guardar-section">
+    <ion-button expand="block" class="guardar-btn" (click)="guardar()" [disabled]="guardando">
+      {{ guardando ? 'Guardando...' : 'Guardar Orden' }}
+    </ion-button>
+  </div>
+
+  <ion-toast
+    [isOpen]="mostrarToast"
+    [message]="mensajeToast"
+    duration="3000"
+    color="danger"
+    (didDismiss)="mostrarToast = false">
+  </ion-toast>
+
+</ion-content>

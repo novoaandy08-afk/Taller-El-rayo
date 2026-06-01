@@ -1,0 +1,46 @@
+<ion-content class="login-content">
+  <div class="login-container">
+
+    <div class="login-header">
+      <ion-icon name="car-sport" class="logo-icon"></ion-icon>
+      <h1>Servicio Automotriz</h1>
+      <h2>El Rayo</h2>
+    </div>
+
+    <div class="login-card">
+      <ion-item lines="full" class="input-item">
+        <ion-icon name="mail-outline" slot="start" color="medium"></ion-icon>
+        <ion-label position="floating">Correo electrónico</ion-label>
+        <ion-input
+          type="email"
+          [(ngModel)]="email"
+          autocomplete="email">
+        </ion-input>
+      </ion-item>
+
+      <ion-item lines="full" class="input-item">
+        <ion-icon name="lock-closed" slot="start" color="medium"></ion-icon>
+        <ion-label position="floating">Contraseña</ion-label>
+        <ion-input
+          type="password"
+          [(ngModel)]="password"
+          (keyup.enter)="ingresar()">
+        </ion-input>
+      </ion-item>
+
+      <ion-text color="danger" *ngIf="error">
+        <p class="error-msg">{{ error }}</p>
+      </ion-text>
+
+      <ion-button
+        expand="block"
+        class="login-btn"
+        (click)="ingresar()"
+        [disabled]="cargando">
+        <ion-spinner *ngIf="cargando" name="crescent"></ion-spinner>
+        <span *ngIf="!cargando">Ingresar</span>
+      </ion-button>
+    </div>
+
+  </div>
+</ion-content>

@@ -1,0 +1,91 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button [defaultHref]="'/hoja-vida/' + vehiculoId"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Detalle de Orden</ion-title>
+    <ion-buttons slot="end">
+      <ion-button fill="clear" color="light" (click)="editarOrden()">
+        <ion-icon name="create-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+      <ion-button fill="clear" color="danger" (click)="alertaEliminar = true">
+        <ion-icon name="trash-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <div class="orden-banner" *ngIf="orden">
+    <div class="orden-fecha">
+      <ion-icon name="calendar-outline"></ion-icon>
+      <span>{{ orden.fecha?.toDate ? (orden.fecha.toDate() | date:'dd/MM/yyyy') : orden.fecha }}</span>
+    </div>
+    <div class="orden-total">
+      <span>Total</span>
+      <strong>₡{{ orden.total | number }}</strong>
+    </div>
+  </div>
+
+  <div class="seccion-titulo">
+    <h3>Servicios realizados</h3>
+    <ion-badge color="primary">{{ servicios.length }}</ion-badge>
+  </div>
+
+  <div *ngFor="let servicio of servicios; let i = index" class="servicio-card">
+
+    <div class="servicio-header">
+      <ion-icon name="construct-outline" color="primary"></ion-icon>
+      <span>Servicio {{ i + 1 }}</span>
+      <span class="servicio-costo">₡{{ calcularTotalServicio(servicio) | number }}</span>
+    </div>
+
+    <p class="servicio-descripcion">{{ servicio.descripcion }}</p>
+
+    <div class="costo-row">
+      <span>Mano de obra</span>
+      <span>₡{{ servicio.costo | number }}</span>
+    </div>
+
+    <!-- Fotos -->
+    <div *ngIf="servicio.fotos?.length > 0" class="fotos-seccion">
+      <p class="fotos-titulo">Evidencia fotográfica</p>
+      <div class="fotos-grid">
+        <div *ngFor="let foto of servicio.fotos" class="foto-container">
+          <img [src]="foto" class="foto-preview"/>
+        </div>
+      </div>
+    </div>
+
+    <!-- Repuestos -->
+    <div *ngIf="servicio.repuestos?.length > 0" class="repuestos-seccion">
+      <p class="repuestos-titulo">Repuestos</p>
+      <div *ngFor="let r of servicio.repuestos" class="repuesto-row">
+        <div class="repuesto-info">
+          <ion-icon name="cube-outline" color="secondary"></ion-icon>
+          <span>{{ r.nombre }}</span>
+        </div>
+        <div class="repuesto-precios">
+          <span class="costo-label">Costo: ₡{{ r.costo | number }}</span>
+          <span class="venta-label">Venta: ₡{{ r.precioVenta | number }}</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div *ngIf="servicios.length === 0" class="empty-state">
+    <ion-icon name="receipt-outline"></ion-icon>
+    <p>No hay servicios registrados</p>
+  </div>
+
+  <ion-alert
+    [isOpen]="alertaEliminar"
+    header="Eliminar orden"
+    message="¿Estás seguro? Esta acción no se puede deshacer."
+    [buttons]="botonesAlerta"
+    (didDismiss)="alertaEliminar = false">
+  </ion-alert>
+
+</ion-content>

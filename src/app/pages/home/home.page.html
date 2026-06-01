@@ -1,0 +1,67 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>🔧 El Rayo</ion-title>
+    <ion-button slot="end" fill="clear" color="light" (click)="cerrarSesion()">
+      <ion-icon name="log-out-outline" slot="icon-only"></ion-icon>
+    </ion-button>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="home-content">
+
+  <div class="search-section">
+    <ion-searchbar
+      [(ngModel)]="busqueda"
+      (ionInput)="buscar($event)"
+      placeholder="Buscar cliente o placa..."
+      animated="true">
+    </ion-searchbar>
+  </div>
+
+  <ng-container *ngIf="resultados.length > 0">
+    <ion-list class="resultados">
+      <ion-item *ngFor="let resultado of resultados" button
+        (click)="resultado.tipo === 'cliente' ? verCliente(resultado.id) : verVehiculo(resultado.clienteId, resultado.id)">
+        <ion-icon [name]="resultado.tipo === 'cliente' ? 'people-outline' : 'car-outline'" slot="start" color="primary"></ion-icon>
+        <ion-label>
+          <h2>{{ resultado.tipo === 'cliente' ? resultado.nombre : resultado.placa }}</h2>
+          <p>{{ resultado.tipo === 'cliente' ? resultado.telefono : resultado.modelo }}</p>
+        </ion-label>
+        <ion-badge slot="end" [color]="resultado.tipo === 'cliente' ? 'primary' : 'secondary'">
+          {{ resultado.tipo === 'cliente' ? 'Cliente' : 'Vehículo' }}
+        </ion-badge>
+      </ion-item>
+    </ion-list>
+  </ng-container>
+
+  <div *ngIf="busqueda.length > 1 && resultados.length === 0 && !buscando" class="no-resultados">
+    <ion-icon name="search-outline"></ion-icon>
+    <p>No se encontraron resultados</p>
+  </div>
+
+  <div *ngIf="busqueda.length === 0" class="accesos-rapidos">
+    <h2 class="seccion-titulo">Acceso rápido</h2>
+    <div class="cards-grid">
+
+      <div class="acceso-card" (click)="irAClientes()">
+        <ion-icon name="people-outline"></ion-icon>
+        <h3>Clientes</h3>
+        <p>Gestionar clientes</p>
+      </div>
+
+      <div class="acceso-card" (click)="irAVehiculos()">
+        <ion-icon name="car-outline"></ion-icon>
+        <h3>Vehículos</h3>
+        <p>Buscar por placa</p>
+      </div>
+
+      <div class="acceso-card" (click)="irANotificaciones()">
+        <ion-icon name="notifications-outline"></ion-icon>
+        <h3>Notificaciones</h3>
+        <p>Recordatorios</p>
+      </div>
+
+    </div>
+  </div>
+
+</ion-content>

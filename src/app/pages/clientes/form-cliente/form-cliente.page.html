@@ -1,0 +1,63 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/clientes"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ clienteId ? 'Editar Cliente' : 'Nuevo Cliente' }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <div class="form-card">
+    <p class="seccion-label">Datos del cliente</p>
+    <ion-item class="form-item">
+      <ion-icon name="person-outline" slot="start" color="primary"></ion-icon>
+      <ion-label position="floating">Nombre completo *</ion-label>
+      <ion-input [(ngModel)]="nombre" type="text" placeholder="Ej: Juan Pérez"></ion-input>
+    </ion-item>
+    <ion-item class="form-item">
+      <ion-icon name="call-outline" slot="start" color="primary"></ion-icon>
+      <ion-label position="floating">Teléfono *</ion-label>
+      <ion-input [(ngModel)]="telefono" type="tel" placeholder="Ej: 8888-8888"></ion-input>
+    </ion-item>
+  </div>
+
+  <div class="form-card" *ngIf="!clienteId">
+    <ion-item lines="none">
+      <ion-icon name="car-outline" slot="start" color="primary"></ion-icon>
+      <ion-label>Agregar vehículo</ion-label>
+      <ion-toggle [(ngModel)]="agregarVehiculo" slot="end"></ion-toggle>
+    </ion-item>
+    <div *ngIf="agregarVehiculo">
+      <p class="seccion-label">Datos del vehículo</p>
+      <ion-item class="form-item">
+        <ion-label position="floating">Placa *</ion-label>
+        <ion-input [(ngModel)]="placa" type="text" placeholder="Ej: ABC123"></ion-input>
+      </ion-item>
+      <ion-item class="form-item">
+        <ion-label position="floating">Modelo *</ion-label>
+        <ion-input [(ngModel)]="modelo" type="text" placeholder="Ej: Toyota Corolla"></ion-input>
+      </ion-item>
+      <ion-item class="form-item">
+        <ion-label position="floating">Año *</ion-label>
+        <ion-input [(ngModel)]="anio" type="number" placeholder="Ej: 2020"></ion-input>
+      </ion-item>
+    </div>
+  </div>
+
+  <div class="form-card">
+    <ion-button expand="block" class="guardar-btn" (click)="guardar()" [disabled]="guardando">
+      {{ guardando ? 'Guardando...' : 'Guardar' }}
+    </ion-button>
+  </div>
+
+  <ion-toast
+    [isOpen]="mostrarToast"
+    [message]="mensajeToast"
+    duration="3000"
+    color="danger"
+    (didDismiss)="mostrarToast = false">
+  </ion-toast>
+
+</ion-content>

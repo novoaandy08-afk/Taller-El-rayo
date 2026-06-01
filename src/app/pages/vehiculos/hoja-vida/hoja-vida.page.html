@@ -1,0 +1,74 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/clientes"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Hoja de Vida</ion-title>
+    <ion-buttons slot="end">
+      <ion-button fill="clear" color="danger" (click)="alertaEliminarVehiculo = true">
+        <ion-icon name="trash-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <div class="vehiculo-card" *ngIf="vehiculo">
+    <div class="vehiculo-header">
+      <ion-icon name="construct-outline" class="vehiculo-icon"></ion-icon>
+      <div>
+        <h2>{{ vehiculo.placa }}</h2>
+        <p>{{ vehiculo.modelo }} — {{ vehiculo.anio }}</p>
+        <p class="cliente-nombre">👤 {{ clienteNombre }}</p>
+      </div>
+      <ion-button fill="clear" color="light" class="edit-btn"
+        (click)="editarVehiculo()">
+        <ion-icon name="create-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </div>
+  </div>
+
+  <div class="seccion-titulo">
+    <h3>Historial de visitas</h3>
+    <span class="total-badge">{{ ordenes.length }} visitas</span>
+  </div>
+
+  <div *ngIf="ordenes.length === 0" class="empty-state">
+    <ion-icon name="construct-outline"></ion-icon>
+    <p>No hay órdenes registradas</p>
+    <p class="sub">Toca + para agregar la primera visita</p>
+  </div>
+
+  <div class="ordenes-lista">
+    <div class="orden-card" *ngFor="let orden of ordenes" (click)="verOrden(orden.id)">
+      <div class="orden-fecha">
+        <ion-icon name="calendar-outline"></ion-icon>
+        <span>{{ orden.fecha?.toDate ? (orden.fecha.toDate() | date:'dd/MM/yyyy') : orden.fecha }}</span>
+      </div>
+      <div class="orden-info">
+        <span class="servicios-count">{{ orden.totalServicios || 0 }} servicios</span>
+        <span class="orden-total">
+          <ion-icon name="cash-outline"></ion-icon>
+          ₡{{ orden.total || 0 | number }}
+        </span>
+      </div>
+      <ion-icon name="arrow-forward-outline" class="arrow-icon"></ion-icon>
+    </div>
+  </div>
+
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button color="primary" (click)="nuevaOrden()">
+      <ion-icon name="add-outline"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+
+  <ion-alert
+    [isOpen]="alertaEliminarVehiculo"
+    header="Eliminar vehículo"
+    message="¿Estás seguro? Se eliminarán también todas sus órdenes."
+    [buttons]="botonesAlertaVehiculo"
+    (didDismiss)="alertaEliminarVehiculo = false">
+  </ion-alert>
+
+</ion-content>

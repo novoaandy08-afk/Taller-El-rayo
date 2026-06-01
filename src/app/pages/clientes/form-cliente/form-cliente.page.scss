@@ -1,0 +1,48 @@
+ion-content {
+  --background: #f0f2f5;
+}
+
+.form-card {
+  background: white;
+  margin: 16px 16px 0 16px;
+  border-radius: 16px;
+  padding: 20px 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.form-card + .form-card {
+  margin-top: 16px;
+}
+
+.seccion-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #5c7a99;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin: 0 0 16px 4px;
+  padding-top: 8px;
+}
+
+ion-item {
+  --background: transparent;
+  --color: #1a2a4a;
+  --padding-start: 0;
+  margin-bottom: 8px;
+}
+
+ion-label {
+  color: #1a2a4a !important;
+}
+
+ion-input {
+  --color: #1a2a4a;
+  --placeholder-color: #bdbdbd;
+}
+
+.guardar-btn {
+  --background: #1a2a4a;
+  --border-radius: 8px;
+  height: 48px;
+  font-weight: 600;
+}

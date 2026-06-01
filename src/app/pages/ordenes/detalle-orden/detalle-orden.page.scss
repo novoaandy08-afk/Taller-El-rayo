@@ -1,0 +1,154 @@
+ion-content {
+  --background: #f0f2f5;
+}
+
+.orden-banner {
+  background: #1a2a4a;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  margin: 16px;
+  border-radius: 12px;
+}
+
+.orden-fecha {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  ion-icon { color: #ffc409; }
+}
+
+.orden-total {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  span { font-size: 12px; opacity: 0.7; }
+  strong { font-size: 20px; color: #ffc409; }
+}
+
+.seccion-titulo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 16px;
+  h3 { margin: 0; font-size: 16px; font-weight: 600; color: #1a2a4a; }
+}
+
+.servicio-card {
+  background: white;
+  margin: 0 16px 12px;
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.servicio-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  span { font-weight: 700; color: #1a2a4a; font-size: 15px; }
+  .servicio-costo { margin-left: auto; color: #ffc409; font-weight: 700; }
+}
+
+.servicio-descripcion {
+  color: #5c7a99;
+  font-size: 14px;
+  margin: 0 0 10px;
+  padding: 8px;
+  background: #f8f9fa;
+  border-radius: 8px;
+}
+
+.costo-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  color: #1a2a4a;
+  padding: 4px 0;
+}
+
+.fotos-seccion {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #f0f2f5;
+}
+
+.fotos-titulo {
+  font-size: 12px;
+  font-weight: 700;
+  color: #5c7a99;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: 0 0 8px;
+}
+
+.fotos-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.foto-container {
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.foto-preview {
+  width: 100%;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.repuestos-seccion {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #f0f2f5;
+}
+
+.repuestos-titulo {
+  font-size: 12px;
+  font-weight: 700;
+  color: #5c7a99;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: 0 0 8px;
+}
+
+.repuesto-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 0;
+  border-bottom: 1px solid #f5f5f5;
+}
+
+.repuesto-info {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: #1a2a4a;
+}
+
+.repuesto-precios {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.costo-label { font-size: 12px; color: #7a8a9a; }
+.venta-label { font-size: 13px; font-weight: 600; color: #1a2a4a; }
+
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: #7a8a9a;
+  ion-icon { font-size: 56px; display: block; margin-bottom: 12px; }
+  p { font-size: 15px; }
+}

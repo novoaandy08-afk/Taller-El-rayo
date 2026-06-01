@@ -1,0 +1,50 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/clientes"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Vehículos — {{ clienteNombre }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <ion-list *ngIf="vehiculos.length > 0">
+    <ion-item *ngFor="let v of vehiculos" class="vehiculo-item">
+      <ion-icon name="car-outline" slot="start" color="primary"></ion-icon>
+      <ion-label>
+        <h2>{{ v.placa }}</h2>
+        <p>{{ v.modelo }} — {{ v.anio }}</p>
+      </ion-label>
+      <ion-button fill="clear" color="primary" (click)="verHojaVida(v.id)">
+        <ion-icon name="clipboard-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+      <ion-button fill="clear" color="secondary" (click)="editarVehiculo(v.id)">
+        <ion-icon name="create-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+      <ion-button fill="clear" color="danger" *ngIf="esAdmin" (click)="confirmarEliminar(v)">
+        <ion-icon name="trash-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-item>
+  </ion-list>
+
+  <div *ngIf="vehiculos.length === 0" class="empty-state">
+    <ion-icon name="car-outline"></ion-icon>
+    <p>No hay vehículos registrados</p>
+  </div>
+
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button color="primary" (click)="nuevoVehiculo()">
+      <ion-icon name="add-outline"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+
+  <ion-alert
+    [isOpen]="alertaEliminar"
+    header="Eliminar vehículo"
+    message="¿Estás seguro?"
+    [buttons]="botonesAlerta"
+    (didDismiss)="alertaEliminar = false">
+  </ion-alert>
+
+</ion-content>
